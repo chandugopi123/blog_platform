@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Local database
+blog.db
+blog.db-journal
+
+# Environment variables
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db

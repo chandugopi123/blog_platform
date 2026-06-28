@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevLog - A premium full-stack blogging platform with user authentication, blog management, and nested comments.">
+  <title>DevLog | Connect, Share, and Inspire</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container"></div>
+
+  <!-- Glassmorphic Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" id="logo-link">DevLog</a>
+      
+      <!-- Live Post Search -->
+      <div class="nav-search">
+        <input type="text" id="search-bar" placeholder="Search posts...">
+      </div>
+      
+      <!-- Right Side Nav Actions -->
+      <div class="nav-links">
+        <!-- Theme Toggle -->
+        <button class="btn-icon" id="theme-toggle" title="Toggle theme">🌓</button>
+        
+        <!-- Guest Links -->
+        <div id="guest-nav" class="nav-links">
+          <a href="#login" class="btn btn-secondary">Sign In</a>
+          <a href="#register" class="btn btn-primary">Sign Up</a>
+        </div>
+        
+        <!-- Authenticated Links -->
+        <div id="auth-nav" class="nav-links" style="display: none;">
+          <a href="#write" class="btn btn-primary">
+            <span>✍️</span> Write Post
+          </a>
+          
+          <!-- Profile Dropdown Menu -->
+          <div class="user-menu" id="user-menu-trigger">
+            <div class="avatar" id="nav-user-avatar"></div>
+            <div class="dropdown" id="user-dropdown">
+              <div class="dropdown-item" style="cursor: default; font-weight: 650;" id="dropdown-username">Username</div>
+              <div class="dropdown-divider"></div>
+              <a href="#write" class="dropdown-item">✍️ Write Post</a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" id="logout-btn" style="color: var(--danger);">🚪 Sign Out</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SPA Router Views Container -->
+  <main class="main-content">
+    
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1>Share Your Story With The Developer World</h1>
+        <p>DevLog is the space for developer stories, engineering case studies, tech discussions, and code ideas. Write and interact with comments!</p>
+        <a href="#write" class="btn btn-primary" id="hero-cta-btn">Start Writing</a>
+      </div>
+
+      <!-- Categories Tabs -->
+      <div class="categories-tabs" id="category-tabs-container">
+        <button class="category-tab active" data-category="">All</button>
+        <button class="category-tab" data-category="Tech">Tech</button>
+        <button class="category-tab" data-category="Design">Design</button>
+        <button class="category-tab" data-category="Lifestyle">Lifestyle</button>
+        <button class="category-tab" data-category="Careers">Careers</button>
+        <button class="category-tab" data-category="General">General</button>
+      </div>
+
+      <!-- Posts Grid Container -->
+      <div class="posts-grid" id="posts-grid-container">
+        <!-- Post cards loaded dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 2. POST DETAIL VIEW -->
+    <section id="view-post" class="view">
+      <div class="post-detail" id="post-detail-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 3. EDITOR VIEW (Write/Edit Post) -->
+    <section id="view-write" class="view">
+      <div class="editor-layout">
+        <!-- Left: Form inputs -->
+        <form class="editor-form" id="editor-form">
+          <h2 id="editor-view-title">Create New Post</h2>
+          
+          <div class="form-group">
+            <label for="post-title">Title</label>
+            <input type="text" id="post-title" placeholder="e.g. Mastering JavaScript Closures" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="post-category">Category</label>
+            <select id="post-category">
+              <option value="Tech">Tech</option>
+              <option value="Design">Design</option>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Careers">Careers</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="post-cover">Cover Image URL (Optional)</label>
+            <input type="url" id="post-cover" placeholder="e.g. https://images.unsplash.com/... (leave empty for a random gradient cover)">
+          </div>
+          
+          <div class="form-group">
+            <label for="post-content">Content (supports linebreaks)</label>
+            <textarea id="post-content" class="editor-textarea" placeholder="Write your post content here..." required></textarea>
+          </div>
+          
+          <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+            <a href="#home" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary" id="editor-submit-btn">Publish Post</button>
+          </div>
+        </form>
+
+        <!-- Right: Live Preview -->
+        <div class="editor-preview" id="editor-preview">
+          <div class="preview-placeholder">Live preview will appear here as you type...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AUTH LOGIN VIEW -->
+    <section id="view-login" class="view">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Log in to your DevLog account to write articles and comment.</p>
+          </div>
+          <form class="auth-form" id="login-form">
+            <div class="form-group">
+              <label for="login-username">Username or Email</label>
+              <input type="text" id="login-username" placeholder="Enter your username or email" required>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="justify-content: center; width: 100%; margin-top: 0.5rem;">Sign In</button>
+          </form>
+          <div class="auth-footer">
+            Don't have an account? <span id="to-register-btn">Sign Up</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AUTH REGISTER VIEW -->
+    <section id="view-register" class="view">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h2>Create Account</h2>
+            <p>Join DevLog to share your technical knowledge with the community.</p>
+          </div>
+          <form class="auth-form" id="register-form">
+            <div class="form-group">
+              <label for="register-username">Username</label>
+              <input type="text" id="register-username" placeholder="Username (min 3 chars)" required>
+            </div>
+            <div class="form-group">
+              <label for="register-email">Email Address</label>
+              <input type="email" id="register-email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="register-password">Password</label>
+              <input type="password" id="register-password" placeholder="Password (min 6 chars)" required>
+            </div>
+            <div class="form-group">
+              <label>Select Avatar Theme</label>
+              <div class="avatar-selector" id="avatar-selector-container">
+                <!-- Pre-defined gradient avatar selections -->
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="justify-content: center; width: 100%; margin-top: 0.5rem;">Sign Up</button>
+          </form>
+          <div class="auth-footer">
+            Already have an account? <span id="to-login-btn">Sign In</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript ES6 Modules -->
+  <script type="module" src="js/api.js"></script>
+  <script type="module" src="js/components.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
